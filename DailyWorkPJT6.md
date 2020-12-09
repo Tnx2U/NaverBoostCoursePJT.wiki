@@ -119,3 +119,48 @@
 > - 어제에 이어서 몇가지 예외처리를 더 추가했다.
 > - 이미지파일이 포함되지 않을 경우에 대한 예외처리를 구현했다. MultipartFile을 삭제한 함수를 하나 더 만들어 봤는데, url path를 지정받는 컨트롤러는 자바의 다형성이 적용되지 않는 듯했다. MultipartFile의 required를 false로 하고 그에 맞는 서비스 함수를 추가 구현해서 해결했다.
 > - score값을 지정하지 않으면 자동으로 0이 들어가도록 구현했다.
+
+
+
+
+
+## [2020/12/07(월)]
+
+### 수행 내역
+
+- 한줄평을 400자 이상 입력이 안되도록 예외처리([커밋링크](https://gitlab.edwith.org/nts-2020-2nd-team3/cho_hyun_wook/commit/5d84cb5fbd29dafc53878eed5a780aff86df416f))
+
+> - 기존에는 400자 이상 입력한 뒤 focusout을 통해 알림 메시지만 송출했지만, 이번에는 input 이벤트를 통해 타이핑을 할때마다 로직을 수행하여 400자 이상은 아예 입력이 되지 않도록 구현했다.
+> - 사용자 시나리오상 이 방법이 더 좋은 것 같다.
+
+
+
+- 한줄평 이미지 여부에 따른 분기로직 service레이어로 이동([커밋링크](https://gitlab.edwith.org/nts-2020-2nd-team3/cho_hyun_wook/commit/d4d929b77f96d35ab955f4f8ac604ce470e935f9))
+
+> - 본래 이미지 여부에 따른 로직 분기를 컨트롤러에서 하고 있었다. 하지만 비즈니스 로직은 모두 서비슬 레이어에서 담당하는 것이 역할에 충실할 것 같아 서비스 레이어로 이동하였다.
+
+
+
+## [2020/12/08(화)]
+
+### 수행 내역
+
+- 이미지 업로드, 다운로드 로직 try-with-resource로 변경([커밋링크](https://gitlab.edwith.org/nts-2020-2nd-team3/cho_hyun_wook/commit/5ea60c42afa739e2dc220c3baf38d6903ebb1f1a))
+
+> - pjt2에서 배운 try-with-resource방식을 사용해 close()를 해줘야하는 함수들을 묶어서 코드의 길이를 간소화시켰다.
+
+
+
+- 로그아웃 기능 구현([커밋링크](https://gitlab.edwith.org/nts-2020-2nd-team3/cho_hyun_wook/commit/b73b90cec9906a071ed1b5c47aa0ea3c918986df))
+
+> - 명세서엔 없지만 로그아웃 기능의 필요성을 느꼈다.
+> - removeSession(AttributeName) 함수를 사용하니 간단하게 삭제되었다. 유지기간을 통해 간접적으로 삭제하는 쿠키와는 다르게 session은 명시적으로 삭제가 가능해서 좋은 것 같다.
+
+
+
+- api/reservation/{reservationInfoId}/comments 파라미터 모델화 시도([커밋링크](https://gitlab.edwith.org/nts-2020-2nd-team3/cho_hyun_wook/commit/f706ed477bb1258949c118ba07d5a62edd970d0d))
+
+> - 멘토님의 피드백을 받고, 해당 api에서 요구하는 파라미터가 너무 많은 것 같아 CommentRequest라는 dto를 구현하고 이 모델을 통해 가져오도록 구현했다.
+> - 하지만 이 방식을 사용하면 이미지가 null 값을 경우 라우팅이 정상적으로 작동하지 않는 문제가 발생했다.
+> - 이 문제를 해결하기 위해 json serialize방식을 추천받았는데, 이번 요구사항에 formData사용을 추천해서 사용했는데 json serialize방식을 쓰면 프론트에서 json형태로 송신해야 하기에 formData기술을 포기해야 했다. 
+> - 대체재로 @Valid 어노테이션 사용에 대해 알아보고 적용시켜보았다. dto 내부에서 지역변수에 @NotNull과 같이 해당 속성값의 특성을 지정하는 방식이었는데, 아쉽게도 마감 전까지 적용하기엔 조금 벅찼다. 추후에 공부해보고 적용시켜 봐야겠다.
